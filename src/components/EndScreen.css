@@ -1,0 +1,120 @@
+.end {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: 560px;
+  margin: var(--space-7) auto 0;
+  padding: var(--space-7) var(--space-5);
+  border-radius: var(--radius-l);
+  background: linear-gradient(160deg, var(--c-night-2), var(--c-night) 70%);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.end__title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+  font-variation-settings: 'SOFT' 100, 'opsz' 48;
+}
+
+.end__title:focus {
+  outline: none;
+}
+
+.end__score {
+  font-family: var(--font-mono);
+  font-size: var(--step-4);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--c-coral);
+}
+
+.end__record {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.3em 0.9em;
+  border: 2px solid var(--c-green);
+  border-radius: var(--radius-s);
+  color: var(--c-green);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.end__best {
+  color: var(--c-brass);
+}
+
+.end__note {
+  font-size: var(--step--1);
+  color: var(--c-ivory-muted);
+}
+
+.end__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.end__host {
+  width: 130px;
+  margin-top: calc(-1 * var(--space-5));
+}
+
+.end__quip {
+  max-width: 34ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-style: italic;
+  font-variation-settings: 'SOFT' 100, 'opsz' 24;
+  line-height: 1.4;
+}
+
+.end__quip footer {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-ivory-muted);
+}
+
+.end__quip footer::before {
+  content: '— ';
+}
+
+.end__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4) var(--space-6);
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+.end__stats div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.end__stats dt {
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-ivory-muted);
+}
+
+.end__stats dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--step-1);
+  font-weight: 700;
+}

@@ -1,0 +1,106 @@
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.game__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.game__board {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.game__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  min-height: 48px;
+}
+
+.game__result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 550;
+}
+
+.game__result-tag {
+  padding: 0.1em 0.55em;
+  border-radius: var(--radius-s);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.game__result[data-correct='true'] .game__result-tag {
+  background: var(--c-green-soft);
+  color: var(--c-green);
+}
+
+.game__result[data-correct='false'] .game__result-tag {
+  background: var(--c-coral-soft);
+  color: var(--c-coral);
+}
+
+.game__quip {
+  flex-basis: 100%;
+  order: -1;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--c-line-strong);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: 'SOFT' 100, 'opsz' 24;
+  color: var(--c-ivory);
+}
+
+.game__quip[data-pose='impressed'] {
+  border-left-color: var(--c-green);
+}
+
+.game__quip[data-pose='disappointed'] {
+  border-left-color: var(--c-coral);
+}
+
+/* Copie de la réplique utile seulement quand la bulle sort de l'écran (téléphone en paysage) */
+.game__quip {
+  display: none;
+}
+
+@media (max-height: 480px) and (max-width: 959px) {
+  .game__quip {
+    display: block;
+  }
+}
+
+@media (max-width: 759px) {
+  .game,
+  .game__stage {
+    gap: var(--space-3);
+  }
+
+  .game__board {
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 519px) {
+  .game__footer .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 960px) {
+  .game__stage {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+}

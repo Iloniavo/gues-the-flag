@@ -1,0 +1,161 @@
+.flagcard {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-l);
+  background:
+    linear-gradient(160deg, var(--c-night-2), var(--c-night) 70%);
+  box-shadow: var(--shadow-card);
+}
+
+/* Filet intérieur pointillé, façon fiche d'atlas */
+.flagcard::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed var(--c-line-strong);
+  border-radius: calc(var(--radius-l) - 6px);
+  pointer-events: none;
+}
+
+.flagcard__head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-2) var(--space-3);
+}
+
+.flagcard__title {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+  font-style: normal;
+  font-variation-settings: 'SOFT' 100, 'opsz' 36;
+  letter-spacing: -0.005em;
+}
+
+.flagcard__title:focus {
+  outline: none;
+}
+
+.flagcard__title:focus-visible {
+  outline: 3px solid var(--c-ivory);
+}
+
+.flagcard__mat {
+  position: relative;
+  display: grid;
+  /* Pistes de taille définie : sans cela, max-width / max-height ne limitent pas le SVG (900 px natifs) */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: clamp(150px, 30vh, 290px);
+  padding: var(--space-4);
+}
+
+.flagcard__img {
+  grid-area: 1 / 1;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  /* Contour qui suit la forme réelle du drapeau (lisible même pour les drapeaux sombres) */
+  filter:
+    drop-shadow(0 0 0.6px rgb(244 236 220 / 0.7))
+    drop-shadow(0 14px 24px rgb(0 0 0 / 0.55));
+  opacity: 0;
+  transform: scale(0.98);
+  transition:
+    opacity var(--dur-med) var(--ease-out),
+    transform var(--dur-med) var(--ease-out);
+}
+
+.flagcard__mat[data-status='loaded'] .flagcard__img {
+  opacity: 1;
+  transform: none;
+}
+
+.flagcard__placeholder {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  gap: var(--space-2);
+  width: min(100%, 360px);
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-s);
+  background: rgb(244 236 220 / 0.04);
+  color: var(--c-ivory-faint);
+  text-align: center;
+}
+
+.flagcard__placeholder--error {
+  align-content: center;
+  padding: var(--space-4);
+  color: var(--c-ivory-muted);
+  font-size: var(--step--1);
+}
+
+.flagcard__skip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--c-ivory);
+  cursor: pointer;
+}
+
+.flagcard__skip:hover {
+  border-color: var(--c-ivory);
+}
+
+.flagcard__foot {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-2) 0;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+  color: var(--c-ivory-muted);
+}
+
+@media (max-width: 759px) {
+  .flagcard {
+    padding: var(--space-3);
+  }
+
+  .flagcard__head {
+    padding: var(--space-2) var(--space-2) 0;
+  }
+
+  .flagcard__title {
+    font-size: var(--step-0);
+  }
+
+  .flagcard__mat {
+    height: clamp(120px, 22vh, 220px);
+    padding: var(--space-3);
+  }
+
+  /* Coordonnées décoratives : masquées pour gagner de la place */
+  .flagcard__foot {
+    display: none;
+  }
+}
+
+/* Téléphone en paysage : drapeau réduit pour laisser voir les réponses */
+@media (max-height: 480px) and (orientation: landscape) {
+  .flagcard__mat {
+    height: 34vh;
+  }
+}

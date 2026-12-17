@@ -1,0 +1,132 @@
+.duck {
+  width: 100%;
+}
+
+.duck__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Tous les groupes animés pivotent dans le repère du viewBox */
+.duck__head,
+.duck__wing-l,
+.duck__wing-r,
+.duck__lid,
+.duck__brow,
+.duck__pupil,
+.duck__body {
+  transform-box: view-box;
+  transition: transform 320ms var(--ease-out);
+}
+
+.duck__head {
+  transform-origin: 100px 112px;
+}
+
+.duck__body {
+  transform-origin: 100px 228px;
+}
+
+.duck__wing-l {
+  transform-origin: 68px 130px;
+}
+
+.duck__wing-r {
+  transform-origin: 132px 130px;
+}
+
+.duck__lid--r {
+  transform-origin: 111px 66px;
+}
+
+.duck__lid--l {
+  transform-origin: 86px 68px;
+}
+
+.duck__brow--r {
+  transform-origin: 111px 62px;
+}
+
+.duck__brow--l {
+  transform-origin: 86px 64px;
+}
+
+/* ——— Réflexion blasée : paupières mi-closes, regard en coin, tête penchée ——— */
+.duck[data-pose='thinking'] .duck__head {
+  transform: rotate(-5deg);
+}
+
+.duck[data-pose='thinking'] .duck__lid {
+  transform: scaleY(0.5);
+}
+
+.duck[data-pose='thinking'] .duck__pupil {
+  transform: translate(1.5px, 2px);
+}
+
+.duck[data-pose='thinking'] .duck__brow {
+  transform: translateY(3px);
+}
+
+/* ——— Victoire faussement impressionnée : sourcil levé, longue-vue brandie ——— */
+.duck[data-pose='impressed'] .duck__head {
+  transform: rotate(4deg) translateY(-3px);
+}
+
+.duck[data-pose='impressed'] .duck__lid {
+  transform: scaleY(0);
+}
+
+.duck[data-pose='impressed'] .duck__brow--r {
+  transform: translateY(-7px) rotate(-10deg);
+}
+
+.duck[data-pose='impressed'] .duck__brow--l {
+  transform: translateY(1px);
+}
+
+.duck[data-pose='impressed'] .duck__wing-r {
+  transform: rotate(-42deg);
+}
+
+/* ——— Déception théâtrale : yeux fermés, aile au front, tête basse ——— */
+.duck[data-pose='disappointed'] .duck__head {
+  transform: rotate(9deg) translateY(5px);
+}
+
+.duck[data-pose='disappointed'] .duck__lid {
+  transform: scaleY(1);
+}
+
+.duck[data-pose='disappointed'] .duck__brow--r {
+  transform: rotate(14deg) translateY(2px);
+}
+
+.duck[data-pose='disappointed'] .duck__brow--l {
+  transform: rotate(-14deg) translateY(2px);
+}
+
+.duck[data-pose='disappointed'] .duck__wing-l {
+  transform: rotate(-150deg);
+}
+
+.duck[data-pose='disappointed'] .duck__wing-r {
+  transform: rotate(10deg);
+}
+
+.duck[data-pose='disappointed'] .duck__body {
+  transform: scaleY(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duck__head,
+  .duck__wing-l,
+  .duck__wing-r,
+  .duck__lid,
+  .duck__brow,
+  .duck__pupil,
+  .duck__body {
+    transition: none;
+  }
+}

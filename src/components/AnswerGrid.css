@@ -1,0 +1,120 @@
+.answers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 520px) {
+  .answers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 759px) {
+  .answers {
+    gap: var(--space-2);
+  }
+
+  .answer {
+    min-height: 52px;
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  height: 100%;
+  min-height: 60px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-m);
+  background: rgb(15 26 48 / 0.7);
+  text-align: left;
+  font-weight: 550;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-med) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.answer:hover:not(:disabled) {
+  border-color: var(--c-ivory);
+  background: var(--c-night-2);
+}
+
+.answer:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.answer:disabled {
+  cursor: default;
+}
+
+.answer__key {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-s);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--c-ivory-muted);
+}
+
+.answer__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+}
+
+/* Bonne réponse (choisie ou révélée) */
+.answer[data-state='correct'] {
+  border-color: var(--c-green);
+  background: var(--c-green);
+  color: var(--c-on-accent);
+}
+
+.answer[data-state='correct'] .answer__key,
+.answer[data-state='wrong'] .answer__key {
+  border-color: rgb(10 10 11 / 0.35);
+  color: var(--c-on-accent);
+}
+
+.answer[data-state='correct'] .answer__icon,
+.answer[data-state='wrong'] .answer__icon {
+  background: rgb(10 10 11 / 0.15);
+}
+
+/* Réponse choisie, incorrecte */
+.answer[data-state='wrong'] {
+  border-color: var(--c-coral);
+  background: var(--c-coral);
+  color: var(--c-on-accent);
+}
+
+/* Autres propositions après la réponse */
+/* Atténuées par la couleur et non par l'opacité : le texte reste à ~7.6:1 */
+.answer[data-state='dimmed'] {
+  border-color: var(--c-line);
+  background: transparent;
+  color: var(--c-ivory-muted);
+}
+
+.answer[data-state='dimmed'] .answer__key {
+  border-color: var(--c-line);
+}

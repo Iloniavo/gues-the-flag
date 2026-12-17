@@ -1,0 +1,168 @@
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'brand stats'
+    'progress progress';
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding-block: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.topbar__brand {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 50, 'opsz' 48;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+@media (max-width: 759px) {
+  .topbar {
+    padding-block: 0 var(--space-3);
+  }
+
+  .topbar__brand {
+    font-size: var(--step-0);
+  }
+
+  .topbar__stat dd {
+    font-size: var(--step-0);
+  }
+}
+
+.topbar__logo {
+  color: var(--c-coral);
+}
+
+.topbar__progress {
+  grid-area: progress;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.topbar__counter {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--c-ivory-muted);
+  white-space: nowrap;
+}
+
+.topbar__num {
+  color: var(--c-ivory);
+  font-weight: 700;
+}
+
+.topbar__pips {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topbar__pip {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--c-line);
+  transition: background-color var(--dur-med) var(--ease-out);
+}
+
+.topbar__pip[data-state='current'] {
+  background: var(--c-ivory);
+}
+
+.topbar__pip[data-state='correct'] {
+  background: var(--c-green);
+}
+
+.topbar__pip[data-state='wrong'] {
+  background: var(--c-coral);
+}
+
+.topbar__pip[data-state='skipped'] {
+  background: repeating-linear-gradient(90deg, var(--c-ivory-muted) 0 3px, transparent 3px 6px);
+}
+
+.topbar__stats {
+  grid-area: stats;
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+@media (min-width: 420px) {
+  .topbar__stats {
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 399px) {
+  .topbar {
+    column-gap: var(--space-2);
+  }
+
+  .topbar__stats {
+    gap: var(--space-3);
+  }
+
+  .topbar__stat dt {
+    letter-spacing: 0.04em;
+  }
+
+  .topbar__stat dt svg {
+    display: none;
+  }
+}
+
+.topbar__stat--record dt,
+.topbar__stat--record dd {
+  color: var(--c-brass);
+}
+
+.topbar__stat {
+  display: grid;
+  justify-items: end;
+}
+
+.topbar__stat dt {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-ivory-muted);
+}
+
+.topbar__stat dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--step-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.topbar__stat[data-hot] dt,
+.topbar__stat[data-hot] dd {
+  color: var(--c-coral);
+}
+
+@media (min-width: 760px) {
+  .topbar {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'brand progress stats';
+    gap: var(--space-6);
+  }
+}

@@ -1,0 +1,52 @@
+:root {
+  /* Couleurs — fond noir, surfaces bleu nuit, texte ivoire, accents corail / vert vif */
+  --c-bg: #0a0a0b;
+  --c-night: #0f1a30;
+  --c-night-2: #16243f;
+  --c-night-3: #1f3156;
+  --c-ivory: #f4ecdc;
+  --c-ivory-muted: #bdb5a4; /* texte secondaire : ~9:1 sur le noir */
+  --c-ivory-faint: rgb(244 236 220 / 0.45); /* décor uniquement, pas de texte courant */
+  --c-line: rgb(244 236 220 / 0.12);
+  --c-line-strong: rgb(244 236 220 / 0.26);
+  --c-coral: #ff6b4a; /* ~7:1 sur le noir */
+  --c-coral-soft: rgb(255 107 74 / 0.14);
+  --c-green: #2fd68a; /* ~10:1 sur le noir */
+  --c-green-soft: rgb(47 214 138 / 0.14);
+  --c-brass: #d9a441;
+  --c-on-accent: #0a0a0b;
+
+  /* Typographie */
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
+
+  --step--2: clamp(0.7rem, 0.68rem + 0.1vw, 0.75rem);
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.4vw, 1.375rem);
+  --step-2: clamp(1.4rem, 1.25rem + 0.8vw, 1.875rem);
+  --step-3: clamp(1.9rem, 1.5rem + 2vw, 3rem);
+  --step-4: clamp(3rem, 2.2rem + 4vw, 5.5rem);
+
+  /* Espacements */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Formes */
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --shadow-card: 0 24px 60px -24px rgb(0 0 0 / 0.9), 0 0 0 1px var(--c-line);
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-med: 280ms;
+}
